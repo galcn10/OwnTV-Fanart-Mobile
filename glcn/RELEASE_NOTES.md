@@ -1,4 +1,13 @@
-## What's new — Sharper SD channels, a smarter player and the latest core
+## What's new — Trending is back
+
+- 🔥 **Home: Trending and the recently added films and series show again on playlists with many hidden groups** (a worldwide list filtered to one country). They picked copies from the hidden groups and the rows came out empty. They fill in after the playlist's next sync
+
+### 🙏 Thank you
+Thank you to Tete for the report, and to everyone on Telegram and Discord who tests and shares ideas.
+
+---
+
+## Also in this version (6 Dec) — Sharper SD channels, a smarter player and the latest core
 
 ### 🔍 Picture and player
 - 🔍 **Sharper SD channels:** they open on mpv with deinterlacing, noise and block clean-up, RAVU-Lite upscaling and gentle sharpening, matched to what your phone can handle; the app learns which channels are SD the first time it opens them
