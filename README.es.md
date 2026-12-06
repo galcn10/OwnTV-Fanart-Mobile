@@ -5,7 +5,7 @@
 🇬🇧 **[Read in English](README.md)**
 
 **Una versión no oficial y modificada de [OwnTV Mobile](https://github.com/ahXN00/OwnTV_Mobile) de [ahXN00](https://github.com/ahXN00)**,
-mantenida por [Carlos (carlosglcn)](https://github.com/carlosglcn). Conserva todo lo que hace OwnTV y pone las
+mantenida por [Carlos (galcn10)](https://github.com/galcn10). Conserva todo lo que hace OwnTV y pone las
 imágenes en primer plano: el fanart de la guía en Inicio, TV en directo y la guía, y algunos extras más.
 
 > Los problemas de esta versión, por favor, repórtalos **aquí**, no al autor original.
@@ -46,6 +46,7 @@ OwnTV Fanart es gratis y se hace en ratos libres. Si te gusta cómo deja tu TV, 
 - **Un reproductor mejor** — subtítulos con estilo ASS/SSA, capítulos, carpetas de disco y saltar intro con los tiempos reales.
 - **Estilos y fondos** — estilos degradados, fondos animados y de fotos, y avatares de perfil en 3D.
 - **Trakt y fichas del reparto** — inicia sesión en Trakt desde el móvil para que lo que terminas pase a tu historial; toca a alguien del reparto para ver su foto, el resumen de Wikipedia y sus otras películas en tus listas.
+- **Canales SD más nítidos** — desentrelazado, limpieza de ruido, reescalado RAVU-Lite y nitidez suave, según lo que pueda mover tu móvil.
 
 ## 📄 Licencia y créditos
 

@@ -133,6 +133,12 @@ open class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         askForNotifications()
+        // glcn: VLC / MX Player say where they stopped when they close — progress and "watched" for films and episodes.
+        val externalResult = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) {
+            tv.own.owntv.core.player.ExternalPlayerLauncher.deliver(it.data)
+        }
+        externalStarter = { i -> externalResult.launch(i); true }
+        tv.own.owntv.core.player.ExternalPlayerLauncher.resultStarter = externalStarter
         // Turning Sports goal alerts on asks here (core calls it; only an activity can ask).
         tv.own.owntv.core.sports.MatchAlertHost.requestNotificationPermission = askPermission
         readOpenPlayerRequest(intent)
@@ -166,6 +172,10 @@ open class MainActivity : FragmentActivity() {
         lifecycleScope.launch { settings.backgroundPlayback.collect { backgroundPlayback = it } }
         lifecycleScope.launch { settings.audioOnScreenOff.collect { audioOnScreenOff = it } }
         keepScreenOnWhileThereIsAPicture()
+        // Before the first frame, so a phone whose lock points sideways never draws the app sideways.
+        if (!pip.playerOnScreen.value) {
+            requestedOrientation = tv.own.owntv.mobile.ui.player.ScreenOrientation.browse(this)
+        }
         // Category locks: leaving the app or changing profile closes what the PIN opened, and stops
         // what plays from a category that is now sealed. The tuners outlive this activity, so does this.
         relock.guard = tv.own.owntv.mobile.ui.categorylock.sealedPlaybackGuard(tuner, vodTuner, sealedHost)
@@ -177,6 +187,9 @@ open class MainActivity : FragmentActivity() {
             autoRefresh.check(includeStartup = true)
         }
         setContent {
+            // Outside everything else, so it holds during a database migration too.
+            val playerOnScreen by pip.playerOnScreen.collectAsState()
+            tv.own.owntv.mobile.ui.player.BrowseOrientation(playerOnScreen)
             tv.own.owntv.mobile.ui.LocalizedContent(localeStore) {
             MobileTheme {
                 // A database migration still running after a second gets its own screen, so a quick one
@@ -364,7 +377,10 @@ open class MainActivity : FragmentActivity() {
     private val askPermission: () -> Unit = { askForNotifications() }
 
     /** The permission hook holds this activity; let it go unless a newer activity has already set its own. */
+    private var externalStarter: ((android.content.Intent) -> Boolean)? = null
+
     override fun onDestroy() {
+        if (tv.own.owntv.core.player.ExternalPlayerLauncher.resultStarter === externalStarter) tv.own.owntv.core.player.ExternalPlayerLauncher.resultStarter = null
         if (tv.own.owntv.core.sports.MatchAlertHost.requestNotificationPermission === askPermission) {
             tv.own.owntv.core.sports.MatchAlertHost.requestNotificationPermission = null
         }
