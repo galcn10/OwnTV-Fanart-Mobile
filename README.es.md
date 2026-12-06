@@ -46,6 +46,7 @@ OwnTV Fanart es gratis y se hace en ratos libres. Si te gusta cómo deja tu TV, 
 - **Un reproductor mejor** — subtítulos con estilo ASS/SSA, capítulos, carpetas de disco y saltar intro con los tiempos reales.
 - **Estilos y fondos** — estilos degradados, fondos animados y de fotos, y avatares de perfil en 3D.
 - **Trakt y fichas del reparto** — inicia sesión en Trakt desde el móvil para que lo que terminas pase a tu historial; toca a alguien del reparto para ver su foto, el resumen de Wikipedia y sus otras películas en tus listas.
+- **Canales SD más nítidos** — desentrelazado, limpieza de ruido, reescalado RAVU-Lite y nitidez suave, según lo que pueda mover tu móvil.
 
 ## 📄 Licencia y créditos
 

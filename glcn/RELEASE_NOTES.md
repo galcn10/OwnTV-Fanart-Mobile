@@ -1,38 +1,23 @@
-## What's new — Skip intro, themes as on the TV and the latest core
+## What's new — Sharper SD channels, a smarter player and the latest core
+
+### 🔍 Picture and player
+- 🔍 **Sharper SD channels:** they open on mpv with deinterlacing, noise and block clean-up, RAVU-Lite upscaling and gentle sharpening, matched to what your phone can handle; the app learns which channels are SD the first time it opens them
+- 🎞️ Videos your phone cannot decode in hardware go straight to mpv instead of playing sound over a black screen
+- 🖼️ 10-bit video in mpv's software mode is drawn the way your graphics chip allows, instead of staying black
+- ▶️ Resuming in mpv no longer jumps to ExoPlayer after 30 seconds, and a finished film or episode starts from the beginning
+- ⏭️ Skip intro no longer shows for intros under 10 seconds
+- 🏷️ 720×576 channels are labelled 576p
 
 ### 🎬 Films and series
-- ⏭️ **Skip intro, recap, end credits and preview** with TheIntroDB's times — a button or automatically (Settings › TheIntroDB); the next episode is offered at the start of the credits
-- ✅ **Episodes count as watched in the end credits** (the last 7 %, never under 1:30), as on the TV
-- 🖼️ Episode tiles show the provider's own picture when TMDB has none
-- 📺 **Emby / Jellyfin:** the server now sees what you play, and what you finish is marked watched there (so its Trakt plugin picks it up)
-
-### 📺 Live TV and the player
-- 🔄 The player's channel sheet keeps the time: time left and the programme on air refresh each minute
-- 📺 Channels whose subtitles run ahead of the picture (Antena 3 UHD) open on ExoPlayer every time
-- 🗂️ Catch-up on Flussonic servers and a per-playlist "Prefer HLS for catch-up"; catch-up decodes in hardware and reopens by itself when it drops frames
-- 🖥️ Player zoom: Force 20:9
-
-### 🎨 Look
-- 🎨 **Appearance, as on the TV:** Settings › Fanart starts with the Theme (Ría, Brasa, Lumen, Aurora, Crepúsculo, Estudio, Neón, Vitrina — each with a night and a day side) and the Mode (Automatic, Dark, Light)
-- 🔥 New styles Brasa and Alba, with a gradient accent
-
-### 🗓️ Guide and playlists
-- 📺 **The guide keeps your playlist's own channel ids:** automatic matching no longer replaces a channel's tvg-id (no more La Séptima showing La 1)
-- 🎨 Guides with Kodi colour codes are read cleanly: the codes no longer show in titles and synopses
-- 🔄 A switched-off playlist's own guide no longer downloads on opening the app
-- 🔤 Search and A–Z in every alphabet; subtitles from a folder
-
-### 🏟️ Sports
-- 🎾 **Find a player:** My teams' search finds tennis players and F1 / MotoGP drivers and riders
-- 🏁 The **Dakar** and **WRC** in Motorsport
-- 🎾 A match under way no longer vanishes after reopening the app; followed competitions are read again while on screen
+- ✅ **VLC and other external players:** where you stopped is saved when you come back, and a title watched to the end (or left in the credits) is marked as watched
+- 📺 Keep watching: a series no longer disappears after finishing an episode
+- 🎬 Title details are completed in the background, one at a time, without holding up pictures
 
 ### 🧰 More
-- ☕ Ko-fi: a card in About, for anyone who wants to help — never a prompt of its own
-- 🩺 Playback report: an Emby / Jellyfin section with each report sent to the server and its answer
+- 🧾 Playback report: the device's decoders, sound formats and screen, and how each film or episode ended
 
 ### 🔄 From the original OwnTV
-- Merged the original app's work of Nov 19–28 and its newest core: skip intro and credits, episode pictures, catch-up fixes, Force 20:9, Stalker film links, the channel sheet refresh. Thank you, ahXN00.
+- Merged OwnTV Mobile 1.1.3 and core 1.0.73 (libmpv 2026.12.0): watch history per profile and per section, the Now / Next card follows the clock, new player gestures (swipe sideways to change channel, brightness and volume), rotating the video with auto-rotate off, catch-up opens directly, Stalker fixes. Swipe up still opens quick zap. Thank you, ahXN00.
 
 ### 🙏 Thank you
 Thank you to everyone on Telegram and Discord who tests, reports and shares ideas.

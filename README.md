@@ -49,6 +49,7 @@ OwnTV Fanart is free and made in spare time. If it makes your TV nicer, you can 
 - **A better player** — styled ASS/SSA subtitles, chapters, disc folders and skip intro with real intro times.
 - **Styles and wallpapers** — gradient styles, animated and photo wallpapers, and 3D profile avatars.
 - **Trakt and cast sheets** — sign in to Trakt on the phone so what you finish goes to your history; tap a cast member for their photo, Wikipedia summary and other films in your playlists.
+- **Sharper SD channels** — deinterlacing, noise clean-up, RAVU-Lite upscaling and gentle sharpening, matched to what your phone can handle.
 
 ## 📄 Licence and credits
 
