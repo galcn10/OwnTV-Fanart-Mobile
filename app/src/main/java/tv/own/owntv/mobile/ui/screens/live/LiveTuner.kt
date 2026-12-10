@@ -1243,6 +1243,15 @@ class LiveTuner(
         return archive.startMs
     }
 
+    /**
+     * Multiview takes the screen: the live tune still opening and the ladder stand down, or either
+     * would start an engine behind the grid once the caller has stopped both.
+     */
+    fun releaseForMultiview() {
+        live.cancelTune()
+        live.releaseForArchive()
+    }
+
     /** Stop playing altogether — the mini player's swipe-down, and nothing else. */
     /** glcn: habit learning (see [tv.own.owntv.core.reminder.HabitTracker]). */
     private val habitTracker by lazy { org.koin.core.context.GlobalContext.get().get<tv.own.owntv.core.reminder.HabitTracker>() }
