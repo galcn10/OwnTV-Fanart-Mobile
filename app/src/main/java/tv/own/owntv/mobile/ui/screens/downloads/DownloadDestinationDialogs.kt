@@ -46,14 +46,6 @@ internal fun DownloadDestinationDialogs(destination: DownloadDestination = koinI
     val step by destination.step.collectAsStateWithLifecycle()
     val fallback by destination.fallback.collectAsStateWithLifecycle()
     when (val current = step) {
-        is Step.Offline -> StageConfirmSheet(
-            title = current.server.title,
-            text = stringResource(R.string.download_server_offline_prompt),
-            confirm = stringResource(R.string.download_server_continue_locally),
-            cancel = stringResource(R.string.download_server_stop),
-            onConfirm = destination::chooseDevice,
-            onDismiss = destination::close,
-        )
         null -> if (fallback.isNotEmpty()) StageConfirmSheet(
             title = stringResource(R.string.download_server_offline_prompt),
             text = fallback.joinToString("\n") { it.title },
@@ -76,9 +68,12 @@ internal fun DownloadDestinationDialogs(destination: DownloadDestination = koinI
 
 @Composable
 private fun ChooseStep(destination: DownloadDestination) {
-    val servers by destination.servers.collectAsStateWithLifecycle()
-    val last by destination.lastServer.collectAsStateWithLifecycle()
+    val all by destination.servers.collectAsStateWithLifecycle()
+    val last by destination.selectedServer.collectAsStateWithLifecycle(initialValue = null)
     val busy by destination.busy.collectAsStateWithLifecycle()
+    // Only servers that may be written to, as the TV does: a read-only one is for browsing and playing,
+    // and offering it here would be offering a folder that refuses.
+    val servers = all.filterNot { it.readOnly }
     StageSheetHeader(stringResource(R.string.download_to_title))
     SheetScroll {
         StageMenuItem(stringResource(R.string.download_to_device), { if (!busy) destination.chooseDevice() },
