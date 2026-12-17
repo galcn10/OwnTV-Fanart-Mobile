@@ -424,6 +424,21 @@ class HomeViewModel(
         }
     }
 
+    /** glcn: out of Recently watched — that channel, or the whole row. */
+    fun forgetRecentChannel(channelId: Long) {
+        viewModelScope.launch {
+            actions.forgetRecentChannel(channelId)
+            refresh()
+        }
+    }
+
+    fun clearRecentChannels() {
+        viewModelScope.launch {
+            actions.clearRecentChannels()
+            refresh()
+        }
+    }
+
     /** glcn: out of Keep watching — its resume point and history go, and the feed is rebuilt. */
     fun removeFromContinue(type: MediaType, itemId: Long) {
         viewModelScope.launch {

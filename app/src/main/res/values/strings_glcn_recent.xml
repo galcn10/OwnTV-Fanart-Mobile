@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glcn_recent_forget_one">Forget %1$s</string>
+    <string name="glcn_recent_forget_all">Forget them all</string>
+</resources>

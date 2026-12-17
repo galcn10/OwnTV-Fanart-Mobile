@@ -25,6 +25,8 @@ data class ContentTarget(
     val artUrl: String? = null,
     /** glcn: opened from a Keep watching card, so the menu can take it out of that row. */
     val continueRow: Boolean = false,
+    /** glcn: opened from Recently watched, so the menu can forget that channel or the whole row. */
+    val recentRow: Boolean = false,
 )
 
 /**
@@ -44,6 +46,8 @@ fun ContentActionsMenu(
     onHide: () -> Unit,
     onDismiss: () -> Unit,
     onRemoveFromContinue: (() -> Unit)? = null,
+    onForgetRecent: (() -> Unit)? = null,
+    onForgetAllRecent: (() -> Unit)? = null,
 ) {
     // glcn: "Watch on TV" — only when a TV (or any device) is paired. The TV opens it by name in its own library.
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -76,6 +80,28 @@ fun ContentActionsMenu(
                     },
                 ),
             )
+        }
+        if (target.recentRow && onForgetRecent != null) {
+            add(
+                SheetAction(
+                    key = "forget_recent",
+                    label = stringResource(R.string.glcn_recent_forget_one, target.title),
+                    icon = MobileIcons.Close,
+                    group = 0,
+                    onClick = onForgetRecent,
+                ),
+            )
+            if (onForgetAllRecent != null) {
+                add(
+                    SheetAction(
+                        key = "forget_recent_all",
+                        label = stringResource(R.string.glcn_recent_forget_all),
+                        icon = MobileIcons.Delete,
+                        group = 0,
+                        onClick = onForgetAllRecent,
+                    ),
+                )
+            }
         }
         if (target.continueRow && onRemoveFromContinue != null) {
             add(
