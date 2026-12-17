@@ -181,6 +181,8 @@ Problems with **this version** go to the Fanart group; the original group is for
   counts, catch-up timezone handling and guide statistics.
 - OwnTV **measures how many streams your provider actually allows** and tells you before it has to
   refuse one.
+- **Your own network servers**: add a WebDAV or SMB server, browse it and play from it, next to the
+  files and music on the phone itself and to your **Emby or Jellyfin** library.
 
 ### ⏺️ Recording & downloads
 
