@@ -181,6 +181,8 @@ Problems with **this version** go to the Fanart group; the original group is for
   counts, catch-up timezone handling and guide statistics.
 - OwnTV **measures how many streams your provider actually allows** and tells you before it has to
   refuse one.
+- **Your own network servers**: add a WebDAV or SMB server, browse it and play from it, next to the
+  files and music on the phone itself and to your **Emby or Jellyfin** library.
 
 ### ⏺️ Recording & downloads
 
@@ -348,6 +350,8 @@ Subtitle search & download is powered by [OpenSubtitles.com](https://www.opensub
 sign in with your own OpenSubtitles account and are subject to their terms and download quotas.
 
 <img src="extras/partner-logos/theintrodb_logo.svg" alt="TheIntroDB" height="120">
+
+**Lyrics and album art** are provided by [LRCLIB](https://lrclib.net/), [MusicBrainz](https://musicbrainz.org/) and the [Cover Art Archive](https://coverartarchive.org/).
 
 Skip times for intros, recaps, end credits and previews come from [TheIntroDB](https://theintrodb.org/),
 a free database built by its community — anyone can add the times a title is still missing there. The

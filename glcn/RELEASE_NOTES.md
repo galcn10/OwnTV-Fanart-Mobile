@@ -1,4 +1,21 @@
-## What's new — Trending is back
+## What's new — Files, music, Jellyfin and your own servers
+
+### 🔄 From the original OwnTV
+- 🗂️ **Files and music**: browse what is on the phone and play it, with a music player of its own
+- 🎞️ **Jellyfin**, beside Emby
+- 🌐 **WebDAV and SMB servers**: add one, browse it and play from it. A read-only server is for watching, not a place to download to
+- 🔢 Channel numbers from the playlist, per-profile resets and mpv certificates
+- 📸 Athlete photos, style names that translate, and fixes to the programme information
+
+### 🗑️ Recently watched
+- 🗑️ **Hold a channel card on Home** and the menu offers to forget that channel, or the whole row — as the TV has done for a while
+
+### 🙏 Thank you
+Merged from OwnTV Mobile and its core up to 13 December. Thank you, ahXN00, and thank you to everyone on Telegram and Discord who tests and shares ideas.
+
+---
+
+## Also in this version (6 Dec) — Trending is back
 
 - 🔥 **Home: Trending and the recently added films and series show again on playlists with many hidden groups** (a worldwide list filtered to one country). They picked copies from the hidden groups and the rows came out empty. They fill in after the playlist's next sync
 

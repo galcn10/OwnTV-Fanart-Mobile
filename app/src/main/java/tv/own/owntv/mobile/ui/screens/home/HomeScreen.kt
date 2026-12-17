@@ -338,7 +338,7 @@ fun HomeScreen(
                         mode = vm.modeOf(row, state),
                         onToggleMode = { vm.toggleLiveMode(row) },
                         onOpenChannel = onOpenChannel,
-                        onMenu = { menuFor = it },
+                        onMenu = { menuFor = it.copy(recentRow = true) },
                     )
                     HomeRow.FAVORITE_CHANNELS -> LiveRow(
                         title = stringResource(R.string.home_row_favorite_channels),
@@ -515,6 +515,8 @@ fun HomeScreen(
             onHide = { vm.hide(target.type, target.id) },
             onDismiss = { menuFor = null },
             onRemoveFromContinue = { vm.removeFromContinue(target.type, target.id) },
+            onForgetRecent = { vm.forgetRecentChannel(target.id); menuFor = null },
+            onForgetAllRecent = { vm.clearRecentChannels(); menuFor = null },
         )
     }
     bulkDownload?.let { tv.own.owntv.mobile.ui.components.BulkDownloadConfirm(it) { bulkDownload = null } }

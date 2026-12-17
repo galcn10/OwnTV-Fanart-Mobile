@@ -56,6 +56,18 @@ class ContentActions(
         .map { it.toSet() }
 
     /** glcn: take an item out of Keep watching — its resume point and its history entry. */
+    /** glcn: take a channel out of Recently watched. */
+    suspend fun forgetRecentChannel(channelId: Long) {
+        val pid = profileId() ?: return
+        userDataWriter.removeHistory(pid, MediaType.LIVE, channelId)
+    }
+
+    /** glcn: empty Recently watched. Films and series are not touched. */
+    suspend fun clearRecentChannels() {
+        val pid = profileId() ?: return
+        userDataWriter.clearHistory(pid, MediaType.LIVE)
+    }
+
     suspend fun removeFromContinue(type: MediaType, itemId: Long) {
         val pid = profileId() ?: return
         when (type) {
