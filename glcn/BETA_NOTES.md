@@ -1,3 +1,4 @@
 ## Beta
 
 Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
+- 🔄 **Merged from the original OwnTV Mobile, up to v1.1.3** (thank you, ahXN00): the saved Xtream password can be shown behind an eye when editing a playlist, deleting a saved server no longer closes the app, Cast tells a lost connection apart from a stream the receiver cannot play, closing a menu by swiping no longer leaves the app unresponsive, "Choose another folder…" when a download server is offline, and the error screen names the player that failed. The core moves to **core-1.0.73** with **libmpv 2026.12.1**

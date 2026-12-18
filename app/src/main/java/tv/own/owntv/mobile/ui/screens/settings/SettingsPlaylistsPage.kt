@@ -439,6 +439,7 @@ private fun EditPlaylistDialog(
                 onStartStalker = { _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ -> },
                 initial = source.toFormValues(),
                 onSave = onSave,
+                savedPassword = source.password.takeIf { source.type == SourceType.XTREAM }.orEmpty(),
             )
         }
         }
