@@ -5,3 +5,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🖼️ **Sharper upscaling on phones that can take it**: mpv's quality scalers instead of its bilinear default, on everything the weak-device tier does not catch
 - 🎞️ **Dolby Vision profile 7 plays as Dolby Vision again.** A guard that came with the author's merge was dropping our video renderer, and with it the rewrite of profile 7 into 8.1, so a UHD remux quietly fell back to HDR10
 - 🗣️ **Dialogue boost now works on ExoPlayer too**, not just mpv: the same three curves, as biquads over the sound ExoPlayer is already walking
+
+- 🇵🇱 Polaco: los textos propios de la app del móvil (el resto llega con el núcleo cuando se actualice).
